@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questionário de Design — Sua Sala</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F7F3ED;--sand:#E8DDD0;--terra:#C4785A;--terra-l:#F0E0D6;
+  --green:#5A7A5E;--green-l:#E4EDE5;--ink:#2A2520;--ink-s:#6B5F57;
+  --ink-m:#A0948C;--white:#FDFBF8;--border:#DDD5CC;--r:12px;--rs:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh}
+.hero{background:var(--ink);padding:60px 32px 52px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 50%,rgba(196,120,90,.25) 0%,transparent 60%),
+             radial-gradient(ellipse at 75% 30%,rgba(90,122,94,.2) 0%,transparent 55%)}
+.hero-ey{font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);margin-bottom:18px;position:relative}
+.hero h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(32px,6vw,52px);color:var(--white);line-height:1.15;font-weight:400;position:relative;margin-bottom:20px}
+.hero h1 em{font-style:italic;color:#D9A98A}
+.hero-sub{font-size:15px;color:rgba(253,251,248,.65);max-width:480px;margin:0 auto;line-height:1.7;position:relative;font-weight:300}
+.prog-wrap{background:var(--sand);padding:16px 32px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.prog-lbl{font-size:12px;color:var(--ink-s);white-space:nowrap;min-width:100px}
+.prog-bar{flex:1;height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:var(--terra);border-radius:2px;transition:width .4s ease;width:0%}
+.prog-pct{font-size:12px;color:var(--terra);font-weight:500;min-width:36px;text-align:right}
+.fw{max-width:720px;margin:0 auto;padding:48px 24px 80px}
+.sb{margin-bottom:52px}
+.s-ey{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);margin-bottom:6px}
+.s-ti{font-family:'Playfair Display',Georgia,serif;font-size:24px;color:var(--ink);margin-bottom:4px;font-weight:400}
+.s-de{font-size:13px;color:var(--ink-m);line-height:1.6;margin-bottom:28px}
+.q{margin-bottom:28px}
+.ql{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:8px;line-height:1.5;display:block}
+.qh{font-size:12px;color:var(--ink-m);margin-bottom:10px;line-height:1.5;font-style:italic}
+textarea,input[type=text]{width:100%;background:var(--white);border:1.5px solid var(--border);border-radius:var(--rs);padding:12px 14px;font-family:'Inter',sans-serif;font-size:14px;color:var(--ink);outline:none;transition:border-color .2s;resize:vertical;line-height:1.6}
+textarea:focus,input[type=text]:focus{border-color:var(--terra)}
+textarea{min-height:88px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;padding:7px 14px;border-radius:99px;border:1.5px solid var(--border);background:var(--white);font-size:13px;color:var(--ink-s);cursor:pointer;transition:all .15s;user-select:none;line-height:1}
+.chip:hover{border-color:var(--terra);color:var(--terra)}
+.chip.sel{background:var(--terra);border-color:var(--terra);color:#fff;font-weight:500}
+.scale-wrap{display:flex;gap:6px}
+.sc-btn{flex:1;padding:10px 4px;border-radius:var(--rs);border:1.5px solid var(--border);background:var(--white);text-align:center;font-size:13px;color:var(--ink-s);cursor:pointer;transition:all .15s;user-select:none}
+.sc-btn:hover{border-color:var(--terra)}
+.sc-btn.sel{background:var(--terra);border-color:var(--terra);color:#fff;font-weight:500}
+.sc-lbls{display:flex;justify-content:space-between;margin-top:6px}
+.sc-lbls span{font-size:11px;color:var(--ink-m)}
+.yn-wrap{display:flex;gap:10px}
+.yn-btn{flex:1;padding:12px;border-radius:var(--rs);border:1.5px solid var(--border);background:var(--white);text-align:center;font-size:14px;color:var(--ink-s);cursor:pointer;transition:all .15s;user-select:none;font-weight:500}
+.yn-btn:hover{border-color:var(--terra)}
+.yn-yes{background:var(--green);border-color:var(--green);color:#fff}
+.yn-no{background:var(--ink);border-color:var(--ink);color:#fff}
+.yn-tal{background:var(--terra);border-color:var(--terra);color:#fff}
+
+
+/* PALETTE */
+.pal-grid{display:flex;flex-wrap:wrap;gap:12px}
+.pal-card{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;user-select:none}
+.pal-sw{width:54px;height:54px;border-radius:50%;border:3px solid transparent;transition:all .15s;position:relative}
+.pal-card:hover .pal-sw{transform:scale(1.1)}
+.pal-card.sel .pal-sw{border-color:var(--terra);box-shadow:0 0 0 2px var(--terra-l)}
+.pal-nm{font-size:11px;color:var(--ink-m);text-align:center;line-height:1.3}
+.pal-ck{position:absolute;inset:0;display:none;align-items:center;justify-content:center;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;font-size:18px}
+.pal-card.sel .pal-ck{display:flex}
+
+/* BUDGET */
+.bud-disp{text-align:center;margin-bottom:12px}
+.bud-val{font-family:'Playfair Display',Georgia,serif;font-size:36px;color:var(--terra);font-weight:600}
+.bud-lbl{font-size:12px;color:var(--ink-m);margin-top:2px}
+input[type=range]{-webkit-appearance:none;width:100%;height:4px;border-radius:2px;background:linear-gradient(to right,var(--terra) 0%,var(--border) 0%);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--terra);border:3px solid var(--white);box-shadow:0 2px 8px rgba(196,120,90,.4);cursor:pointer}
+.bud-tks{display:flex;justify-content:space-between;margin-top:8px}
+.bud-tks span{font-size:11px;color:var(--ink-m)}
+
+/* UPLOAD */
+.upload-area{border:2px dashed var(--border);border-radius:var(--r);padding:32px;text-align:center;cursor:pointer;transition:all .2s;background:var(--white)}
+.upload-area:hover{border-color:var(--terra);background:var(--terra-l)}
+.upload-icon{font-size:32px;margin-bottom:10px}
+.upload-txt{font-size:14px;color:var(--ink-s);margin-bottom:4px}
+.upload-sub{font-size:12px;color:var(--ink-m)}
+#file-input{display:none}
+.file-previews{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.file-prev{width:72px;height:72px;border-radius:var(--rs);overflow:hidden;border:1.5px solid var(--border);position:relative;background:var(--sand)}
+.file-prev img{width:100%;height:100%;object-fit:cover}
+.file-prev .rm{position:absolute;top:2px;right:2px;width:18px;height:18px;background:rgba(42,37,32,.7);color:#fff;border-radius:50%;font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+
+.divider{height:1px;background:var(--border);margin:52px 0}
+.submit-sec{text-align:center;padding:40px 24px;background:var(--ink);border-radius:var(--r);margin-top:52px}
+.submit-sec h3{font-family:'Playfair Display',Georgia,serif;font-size:26px;color:var(--white);margin-bottom:10px;font-weight:400}
+.submit-sec p{font-size:14px;color:rgba(253,251,248,.6);margin-bottom:28px;line-height:1.6}
+.btn-sub{display:inline-block;padding:14px 40px;background:var(--terra);color:#fff;border:none;border-radius:99px;font-size:15px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;letter-spacing:.02em}
+.btn-sub:hover{background:#B36848;transform:translateY(-1px)}
+.success{display:none;text-align:center;padding:40px;background:var(--green-l);border-radius:var(--r);border:1.5px solid var(--green);margin-top:24px}
+.success h3{font-family:'Playfair Display',Georgia,serif;font-size:24px;color:var(--green);margin-bottom:8px}
+.success p{font-size:14px;color:var(--ink-s)}
+@media(max-width:600px){
+  .hero{padding:48px 20px 40px}
+  .fw{padding:32px 16px 60px}
+  .style-grid{grid-template-columns:1fr 1fr}
+  .scale-wrap{gap:4px}
+  .yn-wrap{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-ey">Projeto de Redesign · Sala de Estar</div>
+  <h1>Vamos criar a sala<br>que <em>te representa</em></h1>
+
+</div>
+
+<div class="prog-wrap">
+  <span class="prog-lbl" id="prog-lbl">Seção 1 de 7</span>
+  <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+  <span class="prog-pct" id="prog-pct">0%</span>
+</div>
+
+<div class="fw">
+
+  <!-- S1 CONTEXTO -->
+  <div class="sb">
+    <div class="s-ey">Seção 1</div>
+    <div class="s-ti">Ponto de partida</div>
+    <p class="s-de">Me conta um pouco sobre a sala hoje e o que te fez querer mudar.</p>
+
+    <div class="q">
+      <label class="ql">Como você descreveria sua sala hoje em uma frase?</label>
+      <p class="qh">Pode ser "bagunçada mas aconchegante", "fria e sem vida", "funcional mas sem personalidade"…</p>
+      <textarea placeholder="Ex: é confortável mas parece que não tem nada a ver comigo…" id="q-desc"></textarea>
+    </div>
+
+    <div class="q">
+      <label class="ql">Qual é o principal motivo do redesign?</label>
+      <div class="chips" id="q-motivo">
+        <div class="chip" onclick="tc(this)">Quero me sentir mais em casa</div>
+        <div class="chip" onclick="tc(this)">Quero expor meus objetos de viagem</div>
+        <div class="chip" onclick="tc(this)">Quero deixar mais funcional</div>
+        <div class="chip" onclick="tc(this)">Preciso de mais espaço para circular</div>
+        <div class="chip" onclick="tc(this)">Quero mais prateleiras / armazenamento</div>
+        <div class="chip" onclick="tc(this)">Está muito sem vida / sem cor</div>
+        <div class="chip" onclick="tc(this)">Quero receber melhor os amigos</div>
+        <div class="chip" onclick="tc(this)">Mudei de fase de vida</div>
+        <div class="chip" onclick="tc(this)">Simplesmente quero renovar</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <label class="ql">Quando você entra na sua sala, como quer se sentir?</label>
+      <p class="qh">Escolha até 3 que mais ressoam com você — essas sensações vão guiar cada decisão do projeto.</p>
+      <div class="chips" id="q-feeling">
+        <div class="chip" onclick="tc(this)">🔥 Aquecida — cercada de calor, cor e textura</div>
+        <div class="chip" onclick="tc(this)">🌿 Enraizada — conectada à natureza e ao que é real</div>
+        <div class="chip" onclick="tc(this)">✨ Orgulhosa — a sala que você ama mostrar</div>
+        <div class="chip" onclick="tc(this)">🎨 Estimulada — um espaço que desperta criatividade</div>
+        <div class="chip" onclick="tc(this)">🌊 Restaurada — onde o estresse some ao entrar</div>
+        <div class="chip" onclick="tc(this)">🏡 Pertencente — "esse lugar é completamente meu"</div>
+        <div class="chip" onclick="tc(this)">🌙 Contida — quietude, sem ruído visual</div>
+        <div class="chip" onclick="tc(this)">🎉 Viva — energia, cor, alegria presente no ambiente</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- S2 OBJETOS -->
+  <div class="sb">
+    <div class="s-ey">Seção 2</div>
+    <div class="s-ti">Seus objetos de viagem</div>
+    <p class="s-de">Esses objetos têm história — quero entender o que são e como você imagina eles no espaço.</p>
+
+    <div class="q">
+      <label class="ql">Me conta o que você trouxe das viagens que quer expor.</label>
+      <p class="qh">Tipo, origem, tamanho aproximado. Quanto mais detalhe, melhor!</p>
+      <textarea placeholder="Ex: dois vasos de barro do Jequitinhonha, uma coleção de miniaturas de santos barrocos de Tiradentes, um cesto de palha da Bahia, um painel de azulejo de Portugal…" id="q-objetos"></textarea>
+    </div>
+
+    <div class="q">
+      <label class="ql">Como você imagina eles na sala?</label>
+      <div class="chips" id="q-expo">
+        <div class="chip" onclick="tc(this)">Espalhados naturalmente pelo ambiente</div>
+        <div class="chip" onclick="tc(this)">Agrupados como uma galeria ou coleção</div>
+        <div class="chip" onclick="tc(this)">Como peças centrais / de destaque</div>
+        <div class="chip" onclick="tc(this)">Sutis, sem chamar muita atenção</div>
+        <div class="chip" onclick="tc(this)">Não tenho ideia — me surpreende!</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <label class="ql">Tem algum objeto que é o seu favorito — aquele que você mais quer que apareça?</label>
+      <textarea placeholder="Me conta qual é e o que ele significa pra você…" id="q-fav" style="min-height:72px"></textarea>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- S3 REFERENCIAS -->
+  <div class="sb">
+    <div class="s-ey">Seção 3</div>
+    <div class="s-ti">Referências visuais</div>
+    <p class="s-de">Imagens valem mais que mil palavras — me manda o que te inspira.</p>
+
+    <div class="q">
+      <label class="ql">Tem alguma sala (de revista, Instagram, hotel, filme) que você adoraria morar? Me manda o link ou descreve.</label>
+      <textarea placeholder="Ex: a sala do hotel que fiquei em Lisboa, aquele perfil do Instagram @xyz, a cena do filme tal…" id="q-ref"></textarea>
+    </div>
+
+    <div class="q">
+      <label class="ql">Você tem fotos salvas de referências que te inspiram? Manda aqui! 📸</label>
+      <p class="qh">Pinterest, screenshots, fotos de lugares que você visitou — tudo é bem-vindo. Imagens valem mais que mil palavras.</p>
+      <div class="upload-area" onclick="document.getElementById('file-input').click()" id="upload-area">
+        <div class="upload-icon">🖼️</div>
+        <div class="upload-txt">Clique para escolher imagens</div>
+        <div class="upload-sub">JPG, PNG, WEBP — até 10 fotos</div>
+      </div>
+      <input type="file" id="file-input" accept="image/*" multiple onchange="handleFiles(this.files)">
+      <div class="file-previews" id="previews"></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- S4 CORES -->
+  <div class="sb">
+    <div class="s-ey">Seção 4</div>
+    <div class="s-ti">Cores e luz</div>
+    <p class="s-de">Cores têm um poder enorme no humor do espaço. Me conta sua relação com elas.</p>
+
+    <div class="q">
+      <label class="ql">Como é sua relação com cor nas paredes?</label>
+      <div class="chips" id="q-relcor">
+        <div class="chip" onclick="tcs(this,'q-relcor')">Amo cor! Quanto mais, melhor</div>
+        <div class="chip" onclick="tcs(this,'q-relcor')">Gosto de uma cor de destaque, resto neutro</div>
+        <div class="chip" onclick="tcs(this,'q-relcor')">Prefiro neutros — branco, cinza, off-white</div>
+        <div class="chip" onclick="tcs(this,'q-relcor')">Tenho medo de cor mas quero tentar</div>
+        <div class="chip" onclick="tcs(this,'q-relcor')">Sem opinião — me guia!</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <label class="ql">Quais paletas te chamam atenção? (pode escolher mais de uma)</label>
+      <div class="pal-grid" id="q-paleta">
+        <div class="pal-card" onclick="tp(this)">
+          <div class="pal-sw" style="background:linear-gradient(135deg,#C4785A,#E8A87C,#D4956A)"><div class="pal-ck">✓</div></div>
+          <div class="pal-nm">Terracota<br>& Âmbar</div>
+        </div>
+        <div class="pal-card" onclick="tp(this)">
+          <div class="pal-sw" style="background:linear-gradient(135deg,#5A7A5E,#8FAF8A,#C4D9C0)"><div class="pal-ck">✓</div></div>
+          <div class="pal-nm">Verdes<br>Naturais</div>
+        </div>
+        <div class="pal-card" onclick="tp(this)">
+          <div class="pal-sw" style="background:linear-gradient(135deg,#8B7A6B,#C4B5A5,#E8DDD0)"><div class="pal-ck">✓</div></div>
+          <div class="pal-nm">Neutros<br>Quentes</div>
+        </div>
+        <div class="pal-card" onclick="tp(this)">
+          <div class="pal-sw" style="background:linear-gradient(135deg,#2A4858,#4A7A8A,#8AB5C4)"><div class="pal-ck">✓</div></div>
+          <div class="pal-nm">Azuis<br>& Petróleo</div>
+        </div>
+        <div class="pal-card" onclick="tp(this)">
+          <div class="pal-sw" style="background:linear-gradient(135deg,#7A5C7A,#B08AB0,#D4B8D4)"><div class="pal-ck">✓</div></div>
+          <div class="pal-nm">Lilás<br>& Malva</div>
+        </div>
+        <div class="pal-card" onclick="tp(this)">
+          <div class="pal-sw" style="background:linear-gradient(135deg,#C4A240,#E8CC80,#F4E4B0)"><div class="pal-ck">✓</div></div>
+          <div class="pal-nm">Dourados<br>& Mostarda</div>
+        </div>
+        <div class="pal-card" onclick="tp(this)">
+          <div class="pal-sw" style="background:linear-gradient(135deg,#FDFBF8,#E8E0D8,#C8C0B8)"><div class="pal-ck">✓</div></div>
+          <div class="pal-nm">Branco<br>& Neutros</div>
+        </div>
+        <div class="pal-card" onclick="tp(this)">
+          <div class="pal-sw" style="background:linear-gradient(135deg,#2A2520,#4A3D35,#6B5F57)"><div class="pal-ck">✓</div></div>
+          <div class="pal-nm">Escuros<br>& Drama</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q">
+      <label class="ql">Tem alguma cor que você definitivamente NÃO quer na sala?</label>
+      <textarea placeholder="Ex: não suporto rosa, detesto laranja forte, acho azul muito frio…" id="q-cornao" style="min-height:64px"></textarea>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- S5 FUNCIONALIDADE -->
+  <div class="sb">
+    <div class="s-ey">Seção 5</div>
+    <div class="s-ti">Como você usa a sala</div>
+    <p class="s-de">O espaço precisa funcionar para a sua vida real — me ajuda a entender como você vive nele.</p>
+
+    <div class="q">
+      <label class="ql">Para que você mais usa a sala hoje?</label>
+      <div class="chips" id="q-uso">
+        <div class="chip" onclick="tc(this)">Ver TV / séries</div>
+        <div class="chip" onclick="tc(this)">Receber amigos</div>
+        <div class="chip" onclick="tc(this)">Ler e descansar</div>
+        <div class="chip" onclick="tc(this)">Ouvir música</div>
+        <div class="chip" onclick="tc(this)">Ficar com pet(s)</div>
+        <div class="chip" onclick="tc(this)">Jantar / comer</div>
+        <div class="chip" onclick="tc(this)">Nada — fico pouco aqui</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <label class="ql">Tem alguma funcionalidade que você gostaria que a sala tivesse mas ainda não tem?</label>
+      <p class="qh">Pense no que você sente falta no dia a dia — coisas que facilitariam sua vida ou que você sempre quis ter.</p>
+      <div class="chips" id="q-funcnova" style="margin-bottom:10px">
+        <div class="chip" onclick="tc(this)">Um cantinho de leitura</div>
+        <div class="chip" onclick="tc(this)">Iluminação mais aconchegante / controlável</div>
+        <div class="chip" onclick="tc(this)">Mais prateleiras / estantes</div>
+        <div class="chip" onclick="tc(this)">Mesa de jantar integrada</div>
+        <div class="chip" onclick="tc(this)">Espaço para exposição de arte / objetos</div>
+        <div class="chip" onclick="tc(this)">Bar ou cantinho de drinks</div>
+        <div class="chip" onclick="tc(this)">Mais circulação / sala que "respira"</div>
+        <div class="chip" onclick="tc(this)">Espelho grande</div>
+      </div>
+      <textarea placeholder="Outra funcionalidade que não está na lista acima…" id="q-funcoutra" style="min-height:60px"></textarea>
+    </div>
+
+    <div class="q">
+      <label class="ql">Você está aberta a reorganizar o layout dos móveis?</label>
+      <div class="yn-wrap" id="q-layout">
+        <div class="yn-btn" onclick="tyn(this,'sim','q-layout')">Sim, totalmente aberta</div>
+        <div class="yn-btn" onclick="tyn(this,'tal','q-layout')">Depende da proposta</div>
+        <div class="yn-btn" onclick="tyn(this,'nao','q-layout')">Prefiro manter como está</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <label class="ql">Você está aberta a comprar móveis novos?</label>
+      <div class="chips" id="q-moveis">
+        <div class="chip" onclick="tcs(this,'q-moveis')">Sim, se necessário</div>
+        <div class="chip" onclick="tcs(this,'q-moveis')">Prefiro reaproveitar o que tenho</div>
+        <div class="chip" onclick="tcs(this,'q-moveis')">Aberta a peças pontuais (luminária, mesa, etc.)</div>
+        <div class="chip" onclick="tcs(this,'q-moveis')">Quero só decoração, sem móvel novo</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <label class="ql">Tem algum móvel ou objeto que você definitivamente quer manter?</label>
+      <textarea placeholder="Ex: o sofá cinza que acabei de comprar, a estante de madeira que era da minha avó…" id="q-manter" style="min-height:64px"></textarea>
+    </div>
+
+    <div class="q">
+      <label class="ql">Tem algo que você quer tirar de cena?</label>
+      <textarea placeholder="Ex: aquela mesa de centro que nunca gostei, o tapete velho…" id="q-tirar" style="min-height:64px"></textarea>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- S6 NÃO QUERO -->
+  <div class="sb">
+    <div class="s-ey">Seção 6</div>
+    <div class="s-ti">O que você definitivamente não quer</div>
+    <p class="s-de">Tão importante quanto o que você ama é o que você detesta. Isso me protege de seguir caminhos que não fazem sentido pra você.</p>
+
+    <div class="q">
+      <label class="ql">No projeto, tem alguma coisa que você definitivamente não quer?</label>
+      <p class="qh">Pode ser um estilo, um elemento, uma cor, um tipo de móvel, um jeito de organizar — qualquer coisa que te faça torcer o nariz.</p>
+      <textarea placeholder="Ex: não quero nada muito colorido, detesto estilo industrial, não quero que pareça decorado demais…" id="q-naoquerto"></textarea>
+    </div>
+
+    <div class="q">
+      <label class="ql">Se você pudesse dar uma instrução que resume tudo que não quer nesse projeto, qual seria?</label>
+      <p class="qh">Tipo "não quero que pareça decorado demais" ou "precisa continuar parecendo minha casa, não uma revista".</p>
+      <textarea placeholder="A sua instrução mais importante…" id="q-instrucao" style="min-height:64px"></textarea>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- S7 BUDGET -->
+  <div class="sb">
+    <div class="s-ey">Seção 7</div>
+    <div class="s-ti">Orçamento e últimos detalhes</div>
+    <p class="s-de">Para eu propor coisas que realmente façam sentido pra você.</p>
+
+    <div class="q">
+      <label class="ql">Qual o budget máximo que você quer investir nessa transformação?</label>
+      <p class="qh">Inclui pintura, decoração, objetos novos e eventual móvel. Exclui o que você já tem.</p>
+      <div class="bud-disp">
+        <div class="bud-val" id="bud-val">R$ 2.000</div>
+        <div class="bud-lbl">limite total do projeto</div>
+      </div>
+      <input type="range" id="bud-slider" min="500" max="20000" value="2000" step="500" oninput="updBud(this.value)">
+      <div class="bud-tks">
+        <span>R$ 500</span><span>R$ 5.000</span><span>R$ 10.000</span><span>R$ 20.000</span>
+      </div>
+    </div>
+
+    <div class="q">
+      <label class="ql">Em ordem de prioridade, o que é mais importante pra você nesse projeto?</label>
+      <textarea placeholder="Ex: expor os objetos das viagens, mudar as cores da parede e melhorar a iluminação…" id="q-prio"></textarea>
+    </div>
+
+    <div class="q">
+      <label class="ql">Como você se descreveria em termos de tolerância a mudança?</label>
+      <div class="scale-wrap" id="q-tol">
+        <div class="sc-btn" onclick="tsc(this,'q-tol')">1</div>
+        <div class="sc-btn" onclick="tsc(this,'q-tol')">2</div>
+        <div class="sc-btn" onclick="tsc(this,'q-tol')">3</div>
+        <div class="sc-btn" onclick="tsc(this,'q-tol')">4</div>
+        <div class="sc-btn" onclick="tsc(this,'q-tol')">5</div>
+      </div>
+      <div class="sc-lbls"><span>Quero mínimo risco</span><span>Pode me surpreender!</span></div>
+    </div>
+
+    <div class="q">
+      <label class="ql">Tem algo mais que eu preciso saber?</label>
+      <textarea placeholder="Qualquer detalhe que achar importante — sobre você, a sala, sua vida, o que quiser…" id="q-obs"></textarea>
+    </div>
+  </div>
+
+  <div class="submit-sec">
+    <h3>Pronto? 🎉</h3>
+    <p>Assim que eu receber suas respostas, começo a trabalhar no conceito da sua sala. Mal posso esperar para ver o resultado.</p>
+    <button class="btn-sub" onclick="submit()">Enviar meu questionário</button>
+  </div>
+
+  <div class="success" id="success">
+    <h3>Recebi tudo! ✨</h3>
+    <p>Obrigada por compartilhar tudo isso comigo. Agora é com a gente — te mando o conceito em breve!</p>
+  </div>
+
+</div>
+
+<script>
+var uploadedFiles=[];
+
+// TOGGLE CHIP MULTI
+function tc(el){el.classList.toggle('sel');up()}
+
+// TOGGLE CHIP SINGLE
+function tcs(el,grp){
+  var p=document.getElementById(grp);
+  p.querySelectorAll('.chip').forEach(function(c){c.classList.remove('sel')});
+  el.classList.add('sel');up();
+}
+
+
+// TOGGLE PALETTE
+function tp(el){el.classList.toggle('sel');up()}
+
+// TOGGLE SCALE
+function tsc(el,grp){
+  var w=document.getElementById(grp);
+  w.querySelectorAll('.sc-btn').forEach(function(b){b.classList.remove('sel')});
+  el.classList.add('sel');up();
+}
+
+// TOGGLE YN
+function tyn(el,val,grp){
+  var w=document.getElementById(grp);
+  w.querySelectorAll('.yn-btn').forEach(function(b){b.classList.remove('yn-yes','yn-no','yn-tal')});
+  if(val==='sim')el.classList.add('yn-yes');
+  else if(val==='nao')el.classList.add('yn-no');
+  else el.classList.add('yn-tal');
+  up();
+}
+
+// BUDGET
+function updBud(v){
+  var n=parseInt(v);
+  document.getElementById('bud-val').textContent='R$ '+n.toLocaleString('pt-BR');
+  var s=document.getElementById('bud-slider');
+  var pct=(s.value-s.min)/(s.max-s.min)*100;
+  s.style.background='linear-gradient(to right,#C4785A '+pct+'%,#DDD5CC '+pct+'%)';
+  up();
+}
+
+// FILE UPLOAD
+function handleFiles(files){
+  var prev=document.getElementById('previews');
+  Array.from(files).slice(0,10-uploadedFiles.length).forEach(function(f){
+    if(!f.type.startsWith('image/'))return;
+    uploadedFiles.push(f);
+    var reader=new FileReader();
+    reader.onload=function(e){
+      var div=document.createElement('div');
+      div.className='file-prev';
+      div.innerHTML='<img src="'+e.target.result+'" alt="ref"><div class="rm" onclick="rmFile(this,\''+f.name+'\')">×</div>';
+      prev.appendChild(div);
+    };
+    reader.readAsDataURL(f);
+  });
+  up();
+}
+
+function rmFile(btn,name){
+  uploadedFiles=uploadedFiles.filter(function(f){return f.name!==name});
+  btn.parentElement.remove();
+  up();
+}
+
+// PROGRESS
+function up(){
+  var total=20;var filled=0;
+  document.querySelectorAll('textarea').forEach(function(el){if(el.value.trim().length>2)filled++});
+  ['q-motivo','q-feeling','q-expo','q-relcor','q-paleta','q-uso','q-funcnova','q-layout','q-moveis','q-tol'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(!el)return;
+    if(el.querySelectorAll('.sel,.yn-yes,.yn-no,.yn-tal').length>0)filled++;
+  });
+  if(uploadedFiles.length>0)filled++;
+  var pct=Math.min(100,Math.round(filled/total*100));
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-pct').textContent=pct+'%';
+  var sec=Math.min(7,Math.floor(filled/3)+1);
+  document.getElementById('prog-lbl').textContent='Seção '+sec+' de 7';
+  // slider bg
+  var s=document.getElementById('bud-slider');
+  var p=(s.value-s.min)/(s.max-s.min)*100;
+  s.style.background='linear-gradient(to right,#C4785A '+p+'%,#DDD5CC '+p+'%)';
+}
+
+// SUBMIT
+function submit(){
+  var d={};
+
+  // Textareas
+  document.querySelectorAll('textarea').forEach(function(el){if(el.id)d[el.id]=el.value});
+
+  // Budget
+  d['Orçamento máximo']=document.getElementById('bud-val').textContent;
+
+  // Chips e selects — com labels legíveis
+  var labels={
+    'q-motivo':'Motivo do redesign',
+    'q-feeling':'Como quer se sentir',
+    'q-expo':'Como imagina os objetos',
+    'q-relcor':'Relação com cor',
+    'q-uso':'Como usa a sala',
+    'q-funcnova':'Funcionalidades novas desejadas',
+    'q-moveis':'Abertura para móveis novos'
+  };
+  Object.keys(labels).forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)d[labels[id]]=Array.from(el.querySelectorAll('.sel')).map(function(c){return c.textContent.trim()}).join(', ');
+  });
+
+  // Paletas
+  d['Paletas de cor']=Array.from(document.querySelectorAll('#q-paleta .sel .pal-nm')).map(function(e){return e.textContent.replace(/\n/g,' ').trim()}).join(', ');
+
+  // Layout yn
+  var yn=document.querySelector('#q-layout .yn-yes,#q-layout .yn-tal,#q-layout .yn-no');
+  d['Abertura para mudar layout']=yn?yn.textContent.trim():'';
+
+  // Escala tolerância
+  var sc=document.querySelector('#q-tol .sel');
+  if(sc){var btns=Array.from(document.querySelectorAll('#q-tol .sc-btn'));d['Tolerância a mudança (1-5)']=(btns.indexOf(sc)+1)+'/5';}
+
+  // Fotos
+  d['Fotos de referência enviadas']=uploadedFiles.length>0?uploadedFiles.length+' foto(s)':'Nenhuma';
+
+  // Renomear textareas para labels legíveis
+  var taLabels={
+    'q-desc':'Descrição da sala hoje',
+    'q-objetos':'Objetos de viagem',
+    'q-fav':'Objeto favorito',
+    'q-ref':'Referências visuais (links/descrição)',
+    'q-cornao':'Cores que não quer',
+    'q-funcoutra':'Outras funcionalidades desejadas',
+    'q-manter':'O que quer manter',
+    'q-tirar':'O que quer tirar',
+    'q-naoquerto':'O que definitivamente não quer no projeto',
+    'q-instrucao':'Instrução principal',
+    'q-prio':'Prioridades do projeto',
+    'q-obs':'Observações finais'
+  };
+  Object.keys(taLabels).forEach(function(id){
+    if(d[id]!==undefined){d[taLabels[id]]=d[id];delete d[id];}
+  });
+
+  // Enviar para Formspree
+  var btn=document.querySelector('.btn-sub');
+  btn.textContent='Enviando…';
+  btn.disabled=true;
+
+  fetch('https://formspree.io/f/mykrolpg',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify(d)
+  })
+  .then(function(r){
+    if(r.ok){
+      document.getElementById('success').style.display='block';
+      document.getElementById('success').scrollIntoView({behavior:'smooth'});
+      document.getElementById('prog-fill').style.width='100%';
+      document.getElementById('prog-pct').textContent='100%';
+      btn.textContent='Enviado ✓';
+    } else {
+      btn.textContent='Enviar meu questionário';
+      btn.disabled=false;
+      alert('Ops, algo deu errado. Tenta de novo?');
+    }
+  })
+  .catch(function(){
+    btn.textContent='Enviar meu questionário';
+    btn.disabled=false;
+    alert('Ops, algo deu errado. Tenta de novo?');
+  });
+}
+
+document.querySelectorAll('textarea').forEach(function(el){el.addEventListener('input',up)});
+up();
+</script>
+</body>
+</html>
